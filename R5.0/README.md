@@ -417,6 +417,8 @@ for more detailes.
 |  7x3.5Ah |    3.6V | 77h00min |       16 |         48kHz |     24MHz| none             |                |
 |  7x3.5Ah |    3.6V | 77h10min |       16 |         48kHz |     24MHz| V1.1 with IR LED |                |
 
+| capacity | voltage | duration | channels | sampling rate | CPU speed| Sensors-V1       | comment        |
+| -------: | ------: | -------- | -------: | ------------: | --------:| :--------------- | :------------- |
 |  7x3.5Ah |    3.6V | 65h55min |       16 |         48kHz |     24MHz| none             | Vstop=3.5V, Vbat=3.5V, gain=20dB |
 |  7x3.5Ah |    3.6V | 89h20min |       16 |         48kHz |     24MHz| none             | Vstop=3.5V, Vbat=3.7V(!), gain=20dB |
 |  7x3.5Ah |    3.6V | 63h05min |       16 |         48kHz |     24MHz| none             | Vstop=3.5V, Vbat=3.5V, gain=20dB |
