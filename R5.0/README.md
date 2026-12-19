@@ -423,3 +423,45 @@ for more detailes.
 |  7x3.5Ah |    3.6V | 89h20min |       16 |         48kHz |     24MHz| none             | Vstop=3.5V, Vbat=3.7V(!), gain=20dB |
 |  7x3.5Ah |    3.6V | 63h05min |       16 |         48kHz |     24MHz| none             | Vstop=3.5V, Vbat=3.5V, gain=20dB |
 
+
+## BOM
+
+### SMD parts
+
+| Part                             | Link                     | R5.0 Qty | R5.1 Qty | Comment |
+| :------------------------------- | :----------------------- | -------: | -------: | :------ | 
+| LDO_ENSOT23-5                    | [mouser 863-NCP164CSN330T1G ](https://www.mouser.de/en/ProductDetail/863-NCP164CSN330T1G) |        1 |        1 | |
+| TLV320ADC5140IRTWR               | [mouser 595-V320ADC5140IRTWR](https://www.mouser.de/en/ProductDetail/595-V320ADC5140IRTWR) |        2 |        2 | |
+| OPA2344E                         | [mouser OPA1662AIDGKR](https://www.mouser.de/en/ProductDetail/Texas-Instruments/OPA1662AIDGKR?qs=3jfYfyvUSwCgpLxjwHuFEA%3D%3D) |        5 |        4 | |
+|                                  | [farnell OPA1662AIDGKR](https://de.farnell.com/texas-instruments/opa1662aidgkr/op-amp-22mhz-17v-us-vssop-8/dp/3004816) |          |          | |
+|                                  | [digikey OPA1662AIDGKR](https://www.digikey.com/en/products/detail/texas-instruments/OPA1662AIDGKR/3041807) |          |          | |
+| MAX31328NELB                     | [digikey MAX31328NELB+T](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX31328NELB-T/21413241) |        1 |        - | cheaper than DS3231MZ+ |
+| DS3231MZ+                        | [digikey DS3231MZ+](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/DS3231MZ/2754396) |          |          | only if MAX31328NELB is not avialable |
+| EEPROM-24CS128T                  | [mouser 579-24CS128TISN](https://www.mouser.de/en/ProductDetail/579-24CS128TISN) |        1 |        - | |
+| TCAN330DCN                       | [mouser 595-TCAN330DCNR](https://www.mouser.de/en/ProductDetail/595-TCAN330DCNR)     |        1 |        - | |
+|                                  | [mouser 595-TCAN330GDCNR](https://www.mouser.de/en/ProductDetail/595-TCAN330GDCNR)     |          |          | drop-in replacement for TCAN330DCN |
+| SP0503                           | [mouser 576-SP0503BAHTG](https://www.mouser.de/en/ProductDetail/576-SP0503BAHTG) |        1 |        - | |
+| LTST-C190KRKT                    | [mouser 859-LTST-C190KRKT](https://www.mouser.de/en/ProductDetail/859-LTST-C190KRKT) |        1 |        - | |
+| CUS-12TB                         | [mouser CUS-12TB](https://www.mouser.de/en/ProductDetail/229-CUS-12TB) |        1 |        - | |
+|                                  | [farnell CUS-12TB](https://de.farnell.com/nidec-components/cus-12tb/schiebeschalter-spdt-0-3a-4vdc/dp/2854773) |        1 |        - | |
+| CUS-22TB                         | [mouser 229-CUS-22TB](https://www.mouser.de/en/ProductDetail/229-CUS-22TB) |        1 |        - | |
+| BAT-HLD-001                      | [mouser 712-BAT-HLD-001](https://www.mouser.de/en/ProductDetail/712-BAT-HLD-001) |        1 |        - | |
+| USB-MICRO-B-RECEPTABLE           | [mouser 538-47346-0001](https://www.mouser.de/en/ProductDetail/538-47346-0001) |        1 |        - | |
+| DF17-60PINS-7MM-HEADER           | [mouser 798-DF174060DP05V57](https://www.mouser.de/en/ProductDetail/798-DF174060DP05V57) |        1 |        1 | top |
+|                                  | [digikey DF17(4.0)-60DP-0.5V(57)](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/DF17-4-0-60DP-0-5V-57/1036063) |          |          | |
+| DF17-60PINS-7MM-RECEPTABLE       | [mouser 798-DF173060DS05V57](https://www.mouser.de/en/ProductDetail/798-DF173060DS05V57) |        1 |        1 | bottom |
+|                                  | [digikey DF17(3.0)-60DS-0.5V(57)](https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/DF17-3-0-60DS-0-5V-57/1036028) |          |          | |
+| MICROLOCK-HEADER-4PIN-HORIZONTAL | [mouser 538-505567-0471](https://www.mouser.de/en/ProductDetail/538-505567-0471) |         4 |         4 | |
+| MICROLOCK-HEADER-4PIN-VERTICAL   | [mouser 538-505568-0471](https://www.mouser.de/en/ProductDetail/538-505568-0471) |        3 |        - | |
+
+
+### Solder parts and others
+
+| Part                             | Link                     | R5.0 Qty | R5.1 Qty | Comment |
+| :------------------------------- | :----------------------- | -------: | -------: | :------ | 
+| JUMPER2X5                        | [mouser MTSW-105-08-L-D-335](https://www.mouser.de/en/ProductDetail/200-MTSW10508LD335) |        1 |        - | |
+| JUMPER1X2                        | [mouser MTSW-102-08-T-S-335](https://www.mouser.de/en/ProductDetail/200-MTSW10208TS335) |        1 |        - | |
+| TERMINAL-BLOCK-4                 | [mouser 651-1751264](https://www.mouser.de/en/ProductDetail/651-1751264) |        1 |        - | |
+| PCB Receptacle 24 contacts       | [farnell 2212S-24SG-85](https://de.farnell.com/en-DE/multicomp-pro/2212s-24sg-85/socket-pcb-1-row-24way/dp/1593472) |        2 |        - | connects the Teensy 4.1 |
+| MICROLOCK-CABLE-4PIN             | [mouser 538-45111-0403 ](https://www.mouser.de/en/ProductDetail/538-45111-0403) |        1 |        1 | connecting input signals |
+| Standoffs 3x7mm                  | [mouser 710-971070321](https://www.mouser.de/en/ProductDetail/710-971070321) |        - |        2 | plus M3 screws and nuts |
