@@ -5,32 +5,34 @@ Based on
 - 4 [TI OPA1662](opa1662.pdf) as pre-amplifier
 - [TI TCAN334 D](../R4.0/tcan334.pdf) CAN-FD transceiver for synchronization.
 
-## Improvements over R4.x
+## Features
 
 - Single ended (mono) versus differential (diff, common mode
   rejection) measurement mode selectable via switch.
-- 32 channel with 4 PCBs!
+- up to 32 channels with 4 PCBs!
 - Proper clipping.
-- x2 or x1/8 input selectable via additional connectors.
+- x2 or x1/8 input selectable via alternative input connectors.
 - Inputs via molex Micro-Lock connectors or jumper pins.
 - VGND pins for electrode cable shield and external reference.
-- Voltage-divider with 2x 200kOhm for measuring supply power voltage.
-- Sensors connector with only 4 contacts.
-- CAN bus for synchonizing devices (if common mode rejection works...).
+- On-board real-time clock.
+- Monitor supply power voltage.
+- I2C bus connector for external sensors.
+- CAN bus for synchonizing devices.
 - Error LED.
-- EEPROM for storing PCB version and potential calibration values,
-  and all the configuration.
-- Both XT60 and USB micro B power connector.
+- EEPROM for storing device ID and all the configuration on the board.
+- Both XT60 and USB micro B power connector plus optional header pins for external power supply PCB.
 
 
 ## Circuit
 
-Base board for 8 channels:
+R5.0 base board with 8 input channels:
 
 - [EAGLE schematics file](TeensyAmp_R5.0.sch)
 - [EAGLE circuit board](TeensyAmp_R5.0.brd)
 
-Extension board for up to 32 channels:
+R5.1 extension board with 8 input channels:
+
+Up to 3 R5.1 boards can be connected to the R5.0 for up to 32 channels.
 
 - [EAGLE schematics file](TeensyAmp_R5.1.sch)
 - [EAGLE circuit board](TeensyAmp_R5.1.brd)
@@ -124,7 +126,6 @@ For layout instructions of the PCB see page 116 and Fig. 179 of the [TI TLV320AD
 ### Reference voltage sets virtual ground 
 
 - All signals oscillate around a virtual ground VGND.
-- VGND draws less than 0.1mA of current for a single channel if supplied from a power source.
 - VGND is created from half of MICBIAS=2.75V of the TLV320ADC chip via a voltage divider: VGND=1.375V. In fact, this results in an offset that is 50mV too high.  So we need a voltage divider wchich results in a ratio of 1.325V/2.75V=0.482.
   One 3kOhm and a 2770Ohm resistance should work.
 - Voltage divider with two times R5=3kOhm takes 0.6mA.
@@ -135,7 +136,7 @@ For layout instructions of the PCB see page 116 and Fig. 179 of the [TI TLV320AD
   gain of R2/2/(R0 + R2/2) (gain = 1/16, red).
 - Alternatively, channels can be fed in directly (gain = 1).
 - To keep the highpass-filter time constant the same we also need to add C0=C1*R2/2/R0
-- Have two connectors, one going through the voltage divider and one bypassing it.
+- There are two connectors, one going through the voltage divider and one bypassing it.
 
 ### Input impedance
 
@@ -154,8 +155,6 @@ For layout instructions of the PCB see page 116 and Fig. 179 of the [TI TLV320AD
   virtual ground given by VGND.
   They return the amplified SIGx relative to VGND:
   gain*(SIGi-VGND)+VGND
-  (in theory... with a gain of x11 the mean of the output is higher than VGND.
-  This can be compensated for by a slightly lower VGND).
   The full-range output is then between GND and AVDD.
   Because of the common mode rejection (see below) non-inverting amplifiers
   are the only possibility.
@@ -259,7 +258,7 @@ stores the device configuration independently of the Teensy.
 
 The [MAX31328](../R4.1/max31328.pdf) temperature compensated real-time clock
 is a modernized and software compatible
-[DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf).
+[DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf). Either one can be used.
 
 A CR2032 3V Battery powers the real-time clock. SMD/SMT coin cell battery holder:
 
@@ -308,15 +307,16 @@ supressing transient signals.
 
 You need to terminate both ends of the CAN bus with a 120Ohm
 resistance between CAN High and CAN Low. This resistance is already on
-the board and can be enabled by shortcircuiting a jumper.
+board and can be enabled by shortcircuiting a jumper.
 
 
 ## External sensors and devices
 
-External sensors and devices to be connected to the R5.0 via
-an I2C bus.
+External sensors and devices can be connected to the R5.0 via I2C bus.
+
 See the [Sensors-V1
-  PCB](https://github.com/janscience/ESensors/tree/main/pcbs/sensorsv1).
+  PCB](https://github.com/janscience/ESensors/tree/main/pcbs/sensorsv1)
+  for a temperature and illumination sensor.
 
 | Teensy 4.1 pin | Teensy_Amp R5.0 |
 | -------------: | :-------------- |
