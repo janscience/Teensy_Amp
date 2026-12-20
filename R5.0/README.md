@@ -55,13 +55,17 @@ Up to three R5.1 boards can be connected to the R5.0 for up to 32 channels.
 See [pinouts](pinouts.md) for details.
 
 
-## TLV320ADC5140
+## ADC
+
+Each of the two [TI TLV320ADC5140](tlv320adc5140.pdf) digitally
+encode four channels of preamplified signals.
 
 - [TI web site](https://www.ti.com/product/TLV320ADC5140)
 - [data sheet](tlv320adc5140.pdf)
 - [Multiple devices with shared TDM bus](sbaa383c.pdf)
 - [Sampling rates](sbaa381b.pdf)
 - [Power consumption](sbaa379.pdf)
+
 
 ## Pre-amplifiers
 
@@ -138,20 +142,6 @@ See [pinouts](pinouts.md) for details.
   have no signal, the closer mean(SIGi) to zero.
 - Use [CUS-22TB](../R4.1/cus2604293.pdf) to switch between MONO and DIFF.
 
-### Analog power supply
-
-[onsemi NCP164CSN330T1G](ncp164c.pdf) 3.3V LDO with 300mA for
-  supplying both the TLV320ADC and the opamps.
-
-### ADC
-
-The [TI TLV320ADC5140](tlv320adc5140.pdf) digitally encodes the preamplified signals.
-
-- single ended, AC coupled, with decoupling: saturates at +-1.375V  (p-p amplitude of 2.75V!)
-- single ended, AC coupled, without decoupling: saturates at 0V - 2.75V, DC offset at 1.375V, not so tolerant against offsets.
-- single ended, DC coupled, without decoupling: saturates at 0V - 2.75V, DC offset at 1.375V, it tolerates negative inputs but they are distorted. DC offset can be quite positive, but not negative.
-
-
 ### Signal connectors
 
 We use two molex [Micro-Lock
@@ -212,18 +202,6 @@ option for using the older (and way more expensive)
 [TI TCAN334 D](../R4.0/tcan334.pdf) CAN-FD transceiver for
 synchronizing devices.
 
-| Teensy 4.1 pin  | TCAN334 D  | SP0503 |
-| --------------: | :--------- | :----- |
-| 3.3V            |  3 VCC, connect 0.1-μF and 10-μF capacitors to GND. |
-| GND             |  2 GND     | 1      |
-| 30 CRX3         |  4 RXD     | -      |
-| 31 CTX3         |  1 TXD     | -      |
-| 28 CAN STB      |  8 STB     | -      |
-| 29 CAN SHDN     |  5 SHDN    | -      |
-| 26 I/O OUT      |  -         | 3      |
-| 27 I/O IN       |  -         | 2      |
-| -               |  -         | 4      |
-
 Two molex vertical-angle SMT male connectors with 4 pins (GND, CANH,
 CANL, I/O IN or I/O OUT), part number 5055680471.
 
@@ -282,7 +260,7 @@ All measurements with [R5-logger](https://github.com/janscience/TeeGrid/tree/mai
 
 See comments for
 [R4.1](https://github.com/janscience/Teensy_Amp/tree/main/R4.1-R4.2#power-consumption)
-for more detailes.
+for more details.
 
 
 ### KeepPower Li-Ion battery
