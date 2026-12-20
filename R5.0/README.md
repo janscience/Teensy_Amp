@@ -27,50 +27,32 @@ Based on
 
 ## Circuit
 
-R5.0 base board with 8 input channels:
+**R5.0** base board with 8 input channels:
 
 - [EAGLE schematics file](TeensyAmp_R5.0.sch)
 - [EAGLE circuit board](TeensyAmp_R5.0.brd)
 
-R5.1 extension board with 8 input channels:
+### 32 channels with stacked PCBs
 
-Up to 3 R5.1 boards can be connected to the R5.0 for up to 32 channels.
+**R5.1** extension board with 8 input channels:
 
 - [EAGLE schematics file](TeensyAmp_R5.1.sch)
 - [EAGLE circuit board](TeensyAmp_R5.1.brd)
+
+Up to three R5.1 boards can be connected to the R5.0 for up to 32 channels.
+
+- One R5.1 PCB goes directly above R5.0, two go below.
+- Use [HIROSE DF17 Series](https://www.hirose.com/en/product/series/DF17#), 7mm stack height, 40pins:
+  - Receptable part no. DF17(3.0)-40DS-0.5V(57)
+  - Header part no. DF17(4.0)-40DP-0.5V(57)
+  - [Data sheet](df17.pdf)
 
 
 ## Pinout
 
 ![pinout](images/teensy41-R50-pinout.png)
 
-| Teensy 4.1 pin | Teensy_Amp R5.0 |
-| -------------: | :-------------- |
-| Vin            | Vin +5V         |
-| GND            | GND             |
-| 3.3V           | IOVDD           |
-| 18             | I2C SDA         |
-| 19             | I2C SCL         |
-| 17             | I2C SDA1        |
-| 16             | I2C SCL1        |
-| 3              | SHDNZO          |
-| 21             | BCLK            |
-| 20             | FSYNC           |
-| 8              | SDOUT1          |
-| 6              | SDOUT2          |
-| 9              | SDOUT3          |
-| 32             | SDOUT4          |
-| 11             | LED1 (sync)     |
-| 12             | LED2 (error)    |
-| 14             | VIN2            |
-| 25             | I2C SDA2        |
-| 24             | I2C SCL2        |
-| 30             | CRX3            |
-| 31             | CTX3            |
-| 28             | CAN SHDN        |
-| 29             | CAN STB         |
-| 26             | I/O OUT         |
-| 27             | I/O IN          |
+See [pinouts](pinouts.md) for details.
 
 
 ## TLV320ADC5140
@@ -80,41 +62,6 @@ Up to 3 R5.1 boards can be connected to the R5.0 for up to 32 channels.
 - [Multiple devices with shared TDM bus](sbaa383c.pdf)
 - [Sampling rates](sbaa381b.pdf)
 - [Power consumption](sbaa379.pdf)
-
-### Pins
-
-Pins of the TLV320ADC5140 - see page 4 in the data sheet:
-
-| pin | name        | connects to | Teensy 4.1 pins |
-| --: | :---------- | :---------- | --------------: |
-|  1  | AVDD        | 3.3V power supply. Connect 0.1-μF and 1-μF capacitors to GND and 3.3V supply. See Fig. 172. |    |
-|  2  | AREG        | Analog on-chip regulator output voltage. Connect 0.1-μF and 10-μF capacitors to GND. |   |
-|  3  | VREF        | Analog reference voltage filter output. Connect min. 1μF to AVSS |   |
-|  4  | AVSS        | Analog ground. Short this pin directly to the board ground plane. All ground pins (AVSS and VSS) must be tied together. |   |
-|  5  | MICBIAS     | To voltage divider for generating VGND, plus 1μF to GND |                 |
-|  6  | IN1P_GPI1   | SIG1        |                 |
-|  7  | IN1M_GPO1   | AREF        |                 |
-|  8  | IN2P_GPI2   | SIG2        |                 |
-|  9  | IN2M_GPO2   | AREF        |                 |
-| 10  | IN3P_GPI3   | SIG3        |                 |
-| 11  | IN3M_GPO3   | AREF        |                 |
-| 12  | IN4P_GPI4   | SIG4        |                 |
-| 13  | IN4M_GPO4   | AREF        |                 |
-| 14  | SHDNZO      | Device hardware shutdown and reset (active low) | 3 |
-| 15  | ADDR1_MISO  | I2C slave address A1 pin. Connect to GND/3.3V. |  |
-| 16  | ADDR0_SCLK  | I2C slave address A0 pin. Connect to GND/3.3V. |  |
-| 17  | SCL_MOSI    | clock pin for I2C control bus | 19 |
-| 18  | SDA_SSZ     | data pin for I2C control bus | 18 |
-| 19  | IOVDD       | Digital I/O 3.3V power supply. Connect 0.1-μF and 10-μF capacitors to GND. See Fig. 172. | Teensy 3.3V |
-| 20  | GPIO1       | General purpose digital input/output 1 (e.g. MCLK) | unconnected |
-| 21  | SDOUT       | Audio serial data bus output    |  8, 6, 9, 32 |
-| 22  | BCLK        | Audio serial data bus bit clock | 21 |
-| 23  | FSYNC       | Audio serial data bus frame synchronization signal (LRCLK) | 20 |
-| 24  | DREG        | Digital regulator output voltage for digital core supply. Connect 0.1-μF and 10-μF capacitors to GND. |   |
-|     | VSS         | Thermal pad is device ground. Short the thermal pad directly to the board ground plane. |   |
-
-For layout instructions of the PCB see page 116 and Fig. 179 of the [TI TLV320ADC5140 data sheet](tlv320adc5140.pdf).
-
 
 ## Pre-amplifiers
 
@@ -244,17 +191,6 @@ resistances on pin 14 (A0) behind on-off switch.
 A [microchip 24CS128](24cs128.pdf) EEPROM with 128kbit
 stores the device configuration independently of the Teensy.
 
-| Teensy 4.1 pin  | 24CS218  |
-| --------------: | :--------|
-| 3.3V            |  VCC     |
-| GND             |  VSS     |
-| 25 SDA2         |  SDA     |
-| 24 SCL2         |  SCL     |
-| GND             |  A0      |
-| GND             |  A1      |
-| GND             |  A2      |
-| GND             |  WP      |
-
 
 ## Real-time clock
 
@@ -265,19 +201,6 @@ is a modernized and software compatible
 A CR2032 3V Battery powers the real-time clock. SMD/SMT coin cell battery holder:
 
 - [TE connectivity BAT-HLD-001](https://www.mouser.de/ProductDetail/TE-Connectivity-Linx-Technologies/BAT-HLD-001?qs=K5ta8V%252BWhta7hbVGfm4dqA%3D%3D)
-
-| Teensy 4.1 pin  | MAX31328   |
-| --------------: | :--------- |
-| 3.3V            |  2 VCC     |
-| GND             |  7 GND     |
-| 19 SDA          |  9 SDA     |
-| 18 SCL          | 10 SCL     |
-| open            |  1 32kHz   |
-| open            |  3 INT     |
-| open or VCC?    |  4 RST     |
-| GND             |  5 N.C.    |
-| GND             |  6 N.C.    |
-| -               |  8 VBAT    |
 
 Because the MAX31328 was out of stock (summer 2026), we added the
 option for using the older (and way more expensive)
@@ -320,13 +243,6 @@ See the [Sensors-V1
   PCB](https://github.com/janscience/ESensors/tree/main/pcbs/sensorsv1)
   for a temperature and illumination sensor.
 
-| Teensy 4.1 pin | Teensy_Amp R5.0 |
-| -------------: | :-------------- |
-| GND            | GND             |
-| 3.3V           | VDD             |
-| 24             | I2C2 SCL        |
-| 25             | I2C2 SDA        |
-
 Connectors:
 - molex vertical-angle SMT male connector with 4 pins (GND, 3.3V, SCL, SDA), part number 5055680471
 - 2x5 Jumper pins
@@ -334,12 +250,9 @@ Connectors:
 
 ## Status LEDs
 
-| Teensy 4.1 pin | Teensy_Amp R5.0        |
-| -------------: | :--------------------- |
-| 11             | LED1 (sync, extern)    |
-| 12             | LED2 (error, on board) |
+Red error, on-board LED [Lite-On LTST-C190KRKT](https://github.com/janscience/ESensors/blob/main/pcbs/sensorsv1/LTST_C190KRKT-1141828.pdf) on Teensy pin 12 with 65Ohm resistance.
 
-Red error, on-board LED [Lite-On LTST-C190KRKT](https://github.com/janscience/ESensors/blob/main/pcbs/sensorsv1/LTST_C190KRKT-1141828.pdf) with 65Ohm resistance.
+External LED for sync signals on pin 11.
 
 
 ## Connectors
@@ -349,15 +262,6 @@ The molex [Micro-Lock Plus](https://www.molex.com/en-us/products/connectors/wire
 - Right-angle SMT male connector, 4 pins, part number 5055670471, for the input channels.
 - Vertical-angle SMT male connector, 4 pins, part number 5055680471, for connecting sensors.
 - Cable assembly 45111 series: 30cm female/female 26 AWG cable, 7mm wide, part number 451110403.
-
-
-## 32 channels with stacked PCBs
-
-- One R5.1 PCB goes directly above R5.0, two go below.
-- Use [HIROSE DF17 Series](https://www.hirose.com/en/product/series/DF17#), 7mm stack height, 40pins:
-  - Receptable part no. DF17(3.0)-40DS-0.5V(57)
-  - Header part no. DF17(4.0)-40DP-0.5V(57)
-  - [Data sheet](df17.pdf)
 
 
 ## Power consumption
