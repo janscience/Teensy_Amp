@@ -39,9 +39,9 @@ Amplifiers for the [Teensy](https://www.pjrc.com/teensy/) development boards.
 
 ## Comparison
 
-| Model        | Channels | Reference | Vin | ADC    | Amplifier | High-pass | Low-pass | Gains | Communication | Size (mm) | Comment |
+| Model        | Channels | Reference | Vin | ADC    | Amplifier | High-pass | Low-pass | Gains | Communication | PCB size (mm) | Comment |
 | ------------ | -------- | --------- | --- | ------ | --------- | --------- | -------- | ----- | --- | --- | --- |
-| [R5.0](R5.0) | 8 - 32 | single ended or differential | 3.3 - 5.5V | [TI TI TLV320ADC5140](https://www.ti.com/product/TLV320ADC5140) | [TI OPA1662](https://www.ti.com/product/OPA1662) | 12Hz fixed | according to sampling rate | x1 - x100 | CAN | 152x47 | [Teensy 4.1](https://www.pjrc.com/teensy/pinout.html#Teensy_4.1) TDM1 4pins |
+| [R5.0](R5.0) | 8 - 32 | single ended or differential | 3.3 - 5.5V | [TI TLV320ADC5140](https://www.ti.com/product/TLV320ADC5140) | [TI OPA1662](https://www.ti.com/product/OPA1662) | software | according to sampling rate | x1 - x100 | CAN | 152x47 | [Teensy 4.1](https://www.pjrc.com/teensy/pinout.html#Teensy_4.1) TDM1 |
 | [R4.1b](R4.1) | 8 | single ended | 3.3 - 5.5V | [TI PCM1865](https://www.ti.com/product/PCM1865) | [TI OPA1662](https://www.ti.com/product/OPA1662) | 5Hz fixed | according to sampling rate | x1 - x100 | - | 136x46 | [Teensy 4.1](https://www.pjrc.com/teensy/pinout.html#Teensy_4.1) TDM1 |
 | [R4.2b](R4.2) | 8 | single ended | 3.3 - 5.5V | [TI PCM1865](https://www.ti.com/product/PCM1865) | [TI OPA1662](https://www.ti.com/product/OPA1662) | 5Hz fixed | according to sampling rate | x1 - x100 | - | 105x46 | [Teensy 4.1](https://www.pjrc.com/teensy/pinout.html#Teensy_4.1) TDM2 |
 | [R4.0](R4.0) | 8 | single ended | 3.3 - 5.5V | [TI PCM1865](https://www.ti.com/product/PCM1865) | [TI OPA1662](https://www.ti.com/product/OPA1662) | 5Hz fixed | according to sampling rate | x1 - x100, x10 - x1000 | CAN | 80x80 | [Teensy 4.1](https://www.pjrc.com/teensy/pinout.html#Teensy_4.1) TDM1 |

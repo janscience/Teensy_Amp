@@ -22,6 +22,8 @@ Based on
 - EEPROM for storing device ID and all the configuration on the board.
 - Both XT60 and USB micro B power connector plus optional header pins for external power supply PCB.
 
+![R5](images/Teensy_Amp-R5-32channels.jpg)
+
 
 ## Circuit
 
