@@ -79,8 +79,9 @@ encode four channels of preamplified signals.
 ### Reference voltage sets virtual ground 
 
 - All signals oscillate around a virtual ground VGND.
-- VGND is created from half of MICBIAS=2.75V of the TLV320ADC chip via a voltage divider: VGND=1.375V. In fact, this results in an offset that is 50mV too high.  So we need a voltage divider wchich results in a ratio of 1.325V/2.75V=0.482.
-  One 3kOhm and a 2770Ohm resistance should work.
+- VGND is created from half of MICBIAS=2.75V of the TLV320ADC chip via a voltage divider: VGND=1.375V. In fact, this results in an offset that is 94.5mV too high.  So we need a voltage divider which results in 1.47V.
+  One R34=3kOhm and a R35=2.61kOhm resistance should work.
+  Or R34=3.45kOhm and R35=3kOhm.
 - Voltage divider with two times R5=3kOhm takes 0.6mA.
 
 ### Input signal voltage divider
