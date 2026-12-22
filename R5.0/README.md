@@ -48,6 +48,20 @@ Up to three R5.1 boards can be connected to the R5.0 for up to 32 channels.
   - [Data sheet](df17.pdf)
 
 
+## Software
+
+[R5-logger](https://github.com/janscience/TeeGrid/tree/main/examples/R5-logger)
+based on
+
+- [TeeGrid](https://github.com/janscience/TeeGrid)
+- [TeeRec](https://github.com/janscience/TeeRec)
+- [MicroConfig](https://github.com/janscience/MicroConfig)
+- [ESensors](https://github.com/janscience/ESensors)
+
+for continuous logging of all 8 - 32 channels with selectable sampling
+rates (8 - 96kHz) to microSD card.
+
+
 ## Pinout
 
 ![pinout](images/teensy41-R50-pinout.png)
